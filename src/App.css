@@ -1,0 +1,70 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ===== PRINT ONLY RECEIPT ===== */
+@media print {
+  /* Hide everything */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only receipt */
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+  }
+
+  /* Position receipt properly */
+  .receipt-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm; /* POS / thermal bill width */
+    padding: 0;
+    margin: 0;
+    background: #fff;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  @page {
+    margin: 0;
+  }
+}

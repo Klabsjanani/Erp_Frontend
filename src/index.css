@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* If you had a style using the hero image, you can comment it out or remove it:
+.hero-section {
+  background-image: url('/hero-image.jpg');
+}
+*/
+/* ===== PRINT ONLY RECEIPT ===== */
+@media print {
+  /* Hide everything */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only receipt */
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+  }
+
+  /* Position receipt properly */
+  .receipt-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm; /* POS / thermal bill width */
+    padding: 0;
+    margin: 0;
+    background: #fff;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  @page {
+    margin: 0;
+  }
+}
